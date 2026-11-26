@@ -1,8 +1,8 @@
 # NusaStat — Portal Statistik Indonesia
 
-[![Make.fun](https://make.fun/badge/best-national-statistics-site-20261126-0539.svg)](https://make.fun/c/best-national-statistics-site-20261126-0539)
-[![Rank](https://make.fun/badge/best-national-statistics-site-20261126-0539/muhamadfajar160299-ctrl/makefun-entry-national-statistics-20261126/rank.svg)](https://make.fun/c/best-national-statistics-site-20261126-0539)
-[![Reward](https://make.fun/badge/best-national-statistics-site-20261126-0539/muhamadfajar160299-ctrl/makefun-entry-national-statistics-20261126/reward.svg)](https://make.fun/c/best-national-statistics-site-20261126-0539)
+[![Make.fun](https://make.fun/badge/best-national-statistics-site-20261126-0539.svg)](https://make.fun/bounty/best-national-statistics-site-20261126-0539)
+[![Rank](https://make.fun/badge/best-national-statistics-site-20261126-0539/muhamadfajar160299-ctrl/makefun-entry-national-statistics-20261126/rank.svg)](https://make.fun/bounty/best-national-statistics-site-20261126-0539)
+[![Reward](https://make.fun/badge/best-national-statistics-site-20261126-0539/muhamadfajar160299-ctrl/makefun-entry-national-statistics-20261126/reward.svg)](https://make.fun/bounty/best-national-statistics-site-20261126-0539)
 
 A national statistics site for Indonesia, built as plain static files under `app/` — no build step, no network request, works on desktop and on a phone.
 
