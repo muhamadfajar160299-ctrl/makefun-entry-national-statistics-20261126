@@ -1,19 +1,19 @@
-/* NusaStat — app.js
+/* USAStat — app.js
  * One job: routing and controls. It picks the page for the current
  * hash route, renders it into #view, and wires every control on it:
  * the year selector, the tab groups, the chart-type toggle, the
- * province comparison pickers and the sortable table.
+ * state comparison pickers and the sortable table.
  */
 
 const ROUTES = {
-  "": { render: renderHomePage, title: "Beranda" },
-  "/": { render: renderHomePage, title: "Beranda" },
-  "/penduduk": { render: renderPopulationPage, title: "Penduduk" },
-  "/ekonomi": { render: renderEconomyPage, title: "Ekonomi" },
-  "/harga": { render: renderPricesPage, title: "Harga" },
-  "/tenaga-kerja": { render: renderLabourPage, title: "Tenaga kerja" },
-  "/daerah": { render: renderRegionsPage, title: "Daerah" },
-  "/sumber": { render: renderSourcesPage, title: "Sumber & metodologi" }
+  "": { render: renderHomePage, title: "Home" },
+  "/": { render: renderHomePage, title: "Home" },
+  "/population": { render: renderPopulationPage, title: "Population" },
+  "/economy": { render: renderEconomyPage, title: "Economy" },
+  "/prices": { render: renderPricesPage, title: "Prices" },
+  "/labor": { render: renderLabourPage, title: "Labor" },
+  "/states": { render: renderRegionsPage, title: "States" },
+  "/sources": { render: renderSourcesPage, title: "Sources & methodology" }
 };
 
 let currentYear = 2024;
@@ -35,7 +35,7 @@ function render() {
   } else {
     view.innerHTML = route.render();
   }
-  document.title = "NusaStat — " + route.title + " · Statistik Indonesia";
+  document.title = "USAStat — " + route.title + " · U.S. National Statistics";
   markActiveNav(path);
   wireControls(path);
   window.scrollTo(0, 0);
@@ -58,8 +58,8 @@ function markActiveNav(path) {
 function wireControls(path) {
   wireTabs();
   if (path === "" || path === "/") { wireYearSelect(); }
-  if (path === "/ekonomi") { wireChartToggle(); }
-  if (path === "/daerah") { wireRegions(); }
+  if (path === "/economy") { wireChartToggle(); }
+  if (path === "/states") { wireRegions(); }
 }
 
 /* Year selector on the home dashboard. Re-renders the page so every
@@ -125,11 +125,11 @@ function wireRegions() {
   const selectB = document.getElementById("compareB");
   const result = document.getElementById("compareResult");
   if (!selectA || !selectB || !result) { return; }
-  selectA.value = "DKI Jakarta";
-  selectB.value = "Jawa Barat";
+  selectA.value = "California";
+  selectB.value = "Texas";
   function updateCompare() {
     if (selectA.value === selectB.value) {
-      result.innerHTML = "<p class=\"table-hint\">Pilih dua provinsi yang berbeda untuk membandingkannya.</p>";
+      result.innerHTML = "<p class=\"table-hint\">Pick two different states to compare them.</p>";
       return;
     }
     result.innerHTML = renderCompare(selectA.value, selectB.value);
@@ -147,12 +147,12 @@ function wireRegions() {
         sortDir = -sortDir;
       } else {
         sortKey = key;
-        sortDir = (key === "name" || key === "island") ? 1 : -1;
+        sortDir = (key === "name" || key === "region") ? 1 : -1;
       }
       const sorted = NUSA_DATA.provinces.slice().sort(function (a, b) {
         const va = a[key], vb = b[key];
         if (typeof va === "string") {
-          return sortDir * va.localeCompare(vb, "id");
+          return sortDir * va.localeCompare(vb, "en");
         }
         return sortDir * (va - vb);
       });

@@ -1,4 +1,4 @@
-/* NusaStat — charts.js
+/* USAStat — charts.js
  * One job: draw charts as inline SVG, with no library and no network.
  * Every function takes plain data and returns an SVG string. Colours
  * come from the site palette so charts and layout always agree.
@@ -105,15 +105,12 @@ function lineChart(points, options) {
       + '" text-anchor="end" font-size="11" fill="' + CHART_COLORS.muted + '">'
       + formatChartNumber(v, Math.min(opts.decimals || 0, 1)) + "</text>";
   }
-  if (opts.band) {
-    const yTop = y(opts.band.high);
-    const yBot = y(opts.band.low);
-    svg += '<rect x="' + padL + '" y="' + yTop.toFixed(1) + '" width="' + plotW
-      + '" height="' + (yBot - yTop).toFixed(1) + '" fill="' + CHART_COLORS.amberLight
-      + '" opacity="0.35"><title>Sasaran ' + opts.band.label + "</title></rect>";
-    svg += '<text x="' + (width - padR) + '" y="' + (yTop - 4).toFixed(1)
-      + '" text-anchor="end" font-size="10" fill="' + CHART_COLORS.muted + '">'
-      + chartEscape(opts.band.label) + "</text>";
+  if (opts.target) {
+    const yT = y(opts.target.value);
+    svg += '<line x1="' + padL + '" y1="' + yT.toFixed(1) + '" x2="' + (width - padR)
+      + '" y2="' + yT.toFixed(1) + '" stroke="' + CHART_COLORS.amber + '" stroke-width="1.5" stroke-dasharray="6 4"/>';
+    svg += '<text x="' + (padL + 4) + '" y="12" font-size="10" fill="' + CHART_COLORS.muted + '">'
+      + chartEscape(opts.target.label) + "</text>";
   }
   let area = "M" + x(0).toFixed(1) + "," + (padT + plotH).toFixed(1);
   let line = "M" + x(0).toFixed(1) + "," + y(points[0].value).toFixed(1);
@@ -137,7 +134,9 @@ function lineChart(points, options) {
       + chartEscape(p.label) + "</text>";
   });
   const last = points[points.length - 1];
-  svg += '<text x="' + x(points.length - 1).toFixed(1) + '" y="' + (y(last.value) - 10).toFixed(1)
+  const lastY = y(last.value);
+  const labelY = lastY + 30 > height - 24 ? lastY - 10 : lastY + 30;
+  svg += '<text x="' + x(points.length - 1).toFixed(1) + '" y="' + labelY.toFixed(1)
     + '" text-anchor="end" font-size="12" font-weight="700" fill="' + CHART_COLORS.ink + '">'
     + formatChartNumber(last.value, opts.decimals == null ? 2 : opts.decimals)
     + (opts.unit || "") + "</text>";
@@ -201,7 +200,8 @@ function hbarChart(rows, options) {
   let html = '<div class="hbars">';
   rows.forEach(function (row) {
     const pct = Math.max(1.5, (row.value / max) * 100);
-    html += '<div class="hbar-row"><span class="hbar-label">' + chartEscape(row.label)
+    html += '<div class="hbar-row' + (opts.wideLabels ? " hbar-wide" : "")
+      + '"><span class="hbar-label">' + chartEscape(row.label)
       + '</span><span class="hbar-track"><span class="hbar-fill" style="width:'
       + pct.toFixed(1) + "%;background:" + (row.color || CHART_COLORS.teal)
       + '"></span></span><span class="hbar-value">'
@@ -211,14 +211,14 @@ function hbarChart(rows, options) {
   return html + "</div>";
 }
 
-/* Indonesian-style number formatting without any locale dependency
- * surprises: dot for thousands, comma for decimals. */
+/* U.S.-style number formatting without any locale dependency
+ * surprises: comma for thousands, dot for decimals. */
 function formatChartNumber(value, decimals) {
   const dec = decimals == null ? 0 : decimals;
   const fixed = Number(value).toFixed(dec);
   const parts = fixed.split(".");
-  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-  return dec > 0 ? parts[0] + "," + parts[1] : parts[0];
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return dec > 0 ? parts[0] + "." + parts[1] : parts[0];
 }
 
 /* Same formatter for text values, exported for page templates. */

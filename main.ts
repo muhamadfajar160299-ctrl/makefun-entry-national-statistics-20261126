@@ -1,4 +1,4 @@
-/* NusaStat — main.ts
+/* USAStat — main.ts
  * One job: hand the site in. It copies app/ and screenshots/ from
  * this repository into the output directory and writes dossier.json
  * with buildDossier from vendor/makefun-frontend.ts.

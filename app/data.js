@@ -1,234 +1,250 @@
-/* NusaStat — data.js
+/* USAStat — data.js
  * One job: every figure the site shows, with its source and year.
- * All figures are public figures from BPS, Bank Indonesia, Kementerian
- * ESDM, GAPKI, USGS and the World Bank. A figure that is rounded is
- * labelled "sekitar". Nothing here is invented: when a value is not
- * known with confidence it is left out of this file entirely.
+ * All figures are public figures from the U.S. Census Bureau, the
+ * Bureau of Economic Analysis, the Bureau of Labor Statistics, the
+ * National Center for Health Statistics, the Energy Information
+ * Administration and the U.S. Department of Agriculture. A figure
+ * that is rounded is labelled "about". Nothing here is invented:
+ * when a value is not known with confidence it is left out of
+ * this file entirely.
  */
 
-const NUSA_DATA = {
-  country: "Indonesia",
-  siteName: "NusaStat",
-  tagline: "Portal Statistik Indonesia",
-  updatedNote: "Angka terbaru: 2024, kecuali disebutkan lain",
+const USA_DATA = {
+  country: "United States",
+  siteName: "USAStat",
+  tagline: "U.S. National Statistics Portal",
+  updatedNote: "Latest figures: 2024, unless noted otherwise",
 
-  /* Headline indicators by year. Sources: BPS (penduduk, PDB, inflasi,
-   * pengangguran, kemiskinan, harapan hidup). PDB per kapita dihitung
-   * dari PDB dibagi penduduk pertengahan tahun. */
+  /* Headline indicators by year. Sources: U.S. Census Bureau
+   * (population, poverty), BEA (GDP, growth), BLS (inflation,
+   * unemployment), NCHS (life expectancy). GDP per capita is
+   * nominal GDP divided by the July 1 population. */
   years: [2020, 2021, 2022, 2023, 2024],
   indicators: {
     population: {
-      label: "Penduduk",
-      unit: "juta jiwa",
-      source: "BPS",
-      values: { 2020: 270.2, 2021: 273.0, 2022: 275.8, 2023: 278.7, 2024: 281.6 },
+      label: "Population",
+      unit: "million people",
+      source: "U.S. Census Bureau",
+      values: { 2020: 331.6, 2021: 332.1, 2022: 334.0, 2023: 336.8, 2024: 340.1 },
       format: "oneDecimal",
-      note: "Pertengahan tahun; 2020 dari Sensus Penduduk"
+      note: "July 1 estimates; 2020 census: 331.4 million"
     },
     gdp: {
-      label: "PDB",
-      unit: "Rp triliun",
-      source: "BPS",
-      values: { 2020: 15434, 2021: 16977, 2022: 19588, 2023: 20892, 2024: 22139 },
+      label: "GDP",
+      unit: "$ billion",
+      source: "BEA",
+      values: { 2020: 21375, 2021: 23746, 2022: 26060, 2023: 27826, 2024: 29381 },
       format: "thousands",
-      note: "Harga berlaku"
+      note: "Current dollars"
     },
     gdpPerCapita: {
-      label: "PDB per kapita",
-      unit: "Rp juta",
-      source: "BPS",
-      values: { 2020: 57.1, 2021: 62.2, 2022: 71.0, 2023: 75.0, 2024: 78.6 },
-      format: "oneDecimal",
-      note: "Harga berlaku"
+      label: "GDP per capita",
+      unit: "$",
+      source: "BEA / Census",
+      values: { 2020: 64465, 2021: 71502, 2022: 78019, 2023: 82617, 2024: 86387 },
+      format: "thousands",
+      note: "Current dollars"
     },
     growth: {
-      label: "Pertumbuhan ekonomi",
+      label: "Real GDP growth",
       unit: "% yoy",
-      source: "BPS",
-      values: { 2020: -2.07, 2021: 3.7, 2022: 5.31, 2023: 5.05, 2024: 5.03 },
+      source: "BEA",
+      values: { 2020: -2.1, 2021: 6.3, 2022: 2.4, 2023: 2.9, 2024: 3.0 },
       format: "twoDecimal",
-      note: "PDB harga konstan"
+      note: "Real GDP, chained dollars"
     },
     inflation: {
-      label: "Inflasi",
+      label: "Inflation",
       unit: "% yoy",
-      source: "BPS",
-      values: { 2020: 1.68, 2021: 1.87, 2022: 5.51, 2023: 2.61, 2024: 1.57 },
+      source: "BLS",
+      values: { 2020: 1.2, 2021: 4.7, 2022: 8.0, 2023: 4.1, 2024: 2.9 },
       format: "twoDecimal",
-      note: "IHK, Desember ke Desember"
+      note: "CPI-U, annual average"
     },
     unemployment: {
-      label: "Pengangguran terbuka",
+      label: "Unemployment rate",
       unit: "%",
-      source: "BPS",
-      values: { 2020: 7.07, 2021: 6.49, 2022: 5.86, 2023: 5.32, 2024: 4.91 },
+      source: "BLS",
+      values: { 2020: 8.1, 2021: 5.4, 2022: 3.6, 2023: 3.6, 2024: 4.0 },
       format: "twoDecimal",
-      note: "Sakernas, Agustus"
+      note: "Annual average, U-3"
     },
     poverty: {
-      label: "Kemiskinan",
+      label: "Poverty rate",
       unit: "%",
-      source: "BPS",
-      values: { 2020: 9.78, 2021: 10.14, 2022: 9.54, 2023: 9.36, 2024: 9.03 },
+      source: "U.S. Census Bureau",
+      values: { 2020: 11.4, 2021: 11.6, 2022: 11.5, 2023: 11.1, 2024: 10.6 },
       format: "twoDecimal",
-      note: "Maret; terbaru September 2024: 8,57%"
+      note: "Official poverty measure"
     },
     lifeExpectancy: {
-      label: "Harapan hidup",
-      unit: "tahun",
-      source: "BPS",
-      values: { 2024: 73.9 },
+      label: "Life expectancy",
+      unit: "years",
+      source: "NCHS",
+      values: { 2024: 79.0 },
       format: "oneDecimal",
-      note: "2024; 2020: 71,9 tahun"
+      note: "2024; 2020: 77.0 years"
     }
   },
 
-  /* Pertumbuhan PDB tahunan, persen. Sumber: BPS. */
+  /* Real GDP growth, percent per year. Source: BEA. */
   growthSeries: [
-    { year: 2015, value: 4.88 }, { year: 2016, value: 5.03 },
-    { year: 2017, value: 5.07 }, { year: 2018, value: 5.17 },
-    { year: 2019, value: 5.02 }, { year: 2020, value: -2.07 },
-    { year: 2021, value: 3.7 }, { year: 2022, value: 5.31 },
-    { year: 2023, value: 5.05 }, { year: 2024, value: 5.03 }
+    { year: 2015, value: 2.9 }, { year: 2016, value: 1.8 },
+    { year: 2017, value: 2.5 }, { year: 2018, value: 3.0 },
+    { year: 2019, value: 2.6 }, { year: 2020, value: -2.1 },
+    { year: 2021, value: 6.3 }, { year: 2022, value: 2.4 },
+    { year: 2023, value: 2.9 }, { year: 2024, value: 3.0 }
   ],
 
-  /* Inflasi tahunan, persen. Sumber: BPS. */
+  /* Annual-average CPI-U inflation, percent. Source: BLS. */
   inflationAnnual: [
-    { year: 2015, value: 3.35 }, { year: 2016, value: 3.02 },
-    { year: 2017, value: 3.61 }, { year: 2018, value: 3.13 },
-    { year: 2019, value: 2.72 }, { year: 2020, value: 1.68 },
-    { year: 2021, value: 1.87 }, { year: 2022, value: 5.51 },
-    { year: 2023, value: 2.61 }, { year: 2024, value: 1.57 }
+    { year: 2015, value: 0.1 }, { year: 2016, value: 1.3 },
+    { year: 2017, value: 2.1 }, { year: 2018, value: 2.4 },
+    { year: 2019, value: 1.8 }, { year: 2020, value: 1.2 },
+    { year: 2021, value: 4.7 }, { year: 2022, value: 8.0 },
+    { year: 2023, value: 4.1 }, { year: 2024, value: 2.9 }
   ],
 
-  /* Inflasi bulanan 2024, persen yoy. Sumber: BPS. */
+  /* Monthly CPI inflation 2024, 12-month percent change. Source: BLS. */
   inflationMonthly2024: [
-    { month: "Jan", value: 2.57 }, { month: "Feb", value: 2.75 },
-    { month: "Mar", value: 3.05 }, { month: "Apr", value: 3.0 },
-    { month: "Mei", value: 2.84 }, { month: "Jun", value: 2.51 },
-    { month: "Jul", value: 2.13 }, { month: "Agu", value: 2.12 },
-    { month: "Sep", value: 1.84 }, { month: "Okt", value: 1.71 },
-    { month: "Nov", value: 1.55 }, { month: "Des", value: 1.57 }
+    { month: "Jan", value: 3.1 }, { month: "Feb", value: 3.2 },
+    { month: "Mar", value: 3.5 }, { month: "Apr", value: 3.4 },
+    { month: "May", value: 3.3 }, { month: "Jun", value: 3.0 },
+    { month: "Jul", value: 2.9 }, { month: "Aug", value: 2.5 },
+    { month: "Sep", value: 2.4 }, { month: "Oct", value: 2.6 },
+    { month: "Nov", value: 2.7 }, { month: "Dec", value: 2.9 }
   ],
 
-  /* Struktur umur 2024, persen penduduk. Sumber: BPS. */
+  /* Age structure 2024, percent of population. Source: U.S. Census
+   * Bureau (Vintage 2024 estimates; median age 39.1). */
   ageStructure: [
-    { group: "0–14 tahun", share: 24.8, note: "Anak" },
-    { group: "15–64 tahun", share: 68.8, note: "Usia produktif" },
-    { group: "65+ tahun", share: 6.4, note: "Lansia" }
+    { group: "Under 18", share: 21.5, note: "Children" },
+    { group: "18–64", share: 60.5, note: "Working age" },
+    { group: "65 and over", share: 18.0, note: "Older adults" }
   ],
 
-  /* Neraca perdagangan, miliar dolar AS. Sumber: BPS. */
+  /* Trade in goods and services, billions of U.S. dollars.
+   * Source: U.S. Census Bureau and BEA, U.S. International Trade
+   * in Goods and Services (FT-900), annual reports. */
   trade: [
-    { year: 2020, exports: 163.2, imports: 141.6 },
-    { year: 2021, exports: 231.6, imports: 196.2 },
-    { year: 2022, exports: 291.9, imports: 237.4 },
-    { year: 2023, exports: 258.8, imports: 221.9 },
-    { year: 2024, exports: 264.7, imports: 233.7 }
+    { year: 2020, exports: 2123.8, imports: 2808.5 },
+    { year: 2021, exports: 2556.6, imports: 3401.7 },
+    { year: 2022, exports: 3009.7, imports: 3957.8 },
+    { year: 2023, exports: 3071.8, imports: 3856.7 },
+    { year: 2024, exports: 3191.6, imports: 4110.0 }
   ],
 
-  /* Pangsa PDB menurut lapangan usaha, 2024, persen. Sumber: BPS. */
+  /* Shares of GDP by industry, 2024, percent. Source: BEA value
+   * added by industry (FRED VAPGDP series). The four named rows
+   * are the largest industries; the last row is the remainder. */
   sectors: [
-    { name: "Industri pengolahan", share: 18.7 },
-    { name: "Perdagangan", share: 12.9 },
-    { name: "Pertanian, kehutanan, perikanan", share: 12.5 },
-    { name: "Konstruksi", share: 9.8 },
-    { name: "Pertambangan dan penggalian", share: 9.0 },
-    { name: "Jasa dan sektor lainnya", share: 36.1 }
+    { name: "Finance, insurance, real estate", share: 21.9 },
+    { name: "Professional & business services", share: 12.9 },
+    { name: "Manufacturing", share: 9.8 },
+    { name: "Accommodation & food services", share: 3.2 },
+    { name: "All other industries", share: 52.2 }
   ],
 
-  /* Komoditas utama 2024. Sumber dicantumkan per baris. */
+  /* Leading commodities 2024. Source noted per row. */
   commodities: [
-    { name: "Batu bara", figure: "836", unit: "juta ton", source: "Kementerian ESDM, 2024", note: "Produksi, rekor tertinggi" },
-    { name: "Minyak sawit mentah (CPO)", figure: "46,8", unit: "juta ton", source: "GAPKI, 2024", note: "Produksi" },
-    { name: "Nikel (kandungan logam)", figure: "2,2", unit: "juta ton", source: "USGS, 2024", note: "Produksi tambang, terbesar di dunia" },
-    { name: "Padi (GKG)", figure: "30,3", unit: "juta ton", source: "BPS, 2024", note: "Produksi" }
+    { name: "Crude oil", figure: "13.2", unit: "million barrels per day", source: "EIA, 2024", note: "Production, record high" },
+    { name: "Coal", figure: "512", unit: "million short tons", source: "EIA, 2024", note: "Production, lowest since 1964" },
+    { name: "Corn", figure: "14.9", unit: "billion bushels", source: "USDA, 2024", note: "Production" },
+    { name: "Soybeans", figure: "4.37", unit: "billion bushels", source: "USDA, 2024", note: "Production" }
   ],
 
-  /* Ketenagakerjaan, Agustus 2024. Sumber: BPS (Sakernas). */
+  /* Employment, December 2024. Source: BLS (Employment
+   * Situation, January 2025 release). Payroll jobs: total
+   * nonfarm 158.3 million; private 134.8 million (85.1%),
+   * government 23.5 million (14.9%). */
   labour: {
-    labourForce: { value: 152.1, unit: "juta orang", source: "BPS, Agustus 2024" },
-    employed: { value: 144.6, unit: "juta orang", source: "BPS, Agustus 2024" },
-    unemployed: { value: 7.5, unit: "juta orang", source: "BPS, Agustus 2024" },
-    informalShare: { value: 59.2, unit: "% pekerja", source: "BPS, Agustus 2024", note: "Pekerja informal" },
-    formalShare: { value: 40.8, unit: "% pekerja", source: "BPS, Agustus 2024", note: "Pekerja formal" },
-    youthUnemployment: { value: 16, unit: "%", source: "BPS, Agustus 2024", note: "Pengangguran usia 15–24 tahun, sekitar" },
+    labourForce: { value: 168.5, unit: "million people", source: "BLS, December 2024" },
+    employed: { value: 161.7, unit: "million people", source: "BLS, December 2024" },
+    unemployed: { value: 6.9, unit: "million people", source: "BLS, December 2024" },
+    privateShare: { value: 85.1, unit: "% of payroll jobs", source: "BLS, December 2024", note: "Private-sector jobs" },
+    governmentShare: { value: 14.9, unit: "% of payroll jobs", source: "BLS, December 2024", note: "Government jobs" },
+    participationRate: { value: 62.5, unit: "%", source: "BLS, December 2024", note: "Labor force participation rate" },
     byBroadSector: [
-      { name: "Pertanian", share: 28 },
-      { name: "Industri", share: 19 },
-      { name: "Jasa-jasa", share: 53 }
+      { name: "Goods-producing", share: 13.6 },
+      { name: "Private services", share: 71.5 },
+      { name: "Government", share: 14.9 }
     ]
   },
 
-  /* TPT Agustus, persen. Sumber: BPS. */
+  /* Unemployment rate, annual average, percent. Source: BLS. */
   unemploymentSeries: [
-    { year: 2020, value: 7.07 }, { year: 2021, value: 6.49 },
-    { year: 2022, value: 5.86 }, { year: 2023, value: 5.32 },
-    { year: 2024, value: 4.91 }
+    { year: 2020, value: 8.1 }, { year: 2021, value: 5.4 },
+    { year: 2022, value: 3.6 }, { year: 2023, value: 3.6 },
+    { year: 2024, value: 4.0 }
   ],
 
-  /* Provinsi: penduduk 2024 (juta, BPS), kemiskinan Maret 2024
-   * (persen, BPS, dibulatkan ke 1 desimal), kepadatan (jiwa/km2,
-   * dihitung dari penduduk dibagi luas wilayah, dibulatkan). */
+  /* States: population July 1, 2024 (millions, U.S. Census Bureau
+   * Vintage 2024 estimates), population change from the April 1,
+   * 2020 census (percent), density (people per square mile of land
+   * area, Census Bureau 2024 Gazetteer file). No state poverty
+   * column: no verified state-level series was available. */
   provinces: [
-    { name: "Jawa Barat", island: "Jawa", population: 50.0, poverty: 7.5, density: 1413 },
-    { name: "Jawa Timur", island: "Jawa", population: 41.8, poverty: 10.4, density: 874 },
-    { name: "Jawa Tengah", island: "Jawa", population: 37.9, poverty: 10.5, density: 1155 },
-    { name: "Sumatera Utara", island: "Sumatera", population: 15.6, poverty: 8.0, density: 214 },
-    { name: "Banten", island: "Jawa", population: 12.4, poverty: 5.3, density: 1287 },
-    { name: "DKI Jakarta", island: "Jawa", population: 10.6, poverty: 4.4, density: 15900 },
-    { name: "Sulawesi Selatan", island: "Sulawesi", population: 9.5, poverty: 8.2, density: 202 },
-    { name: "Lampung", island: "Sumatera", population: 9.4, poverty: 11.0, density: 270 },
-    { name: "Sumatera Selatan", island: "Sumatera", population: 9.0, poverty: 11.4, density: 99 },
-    { name: "Riau", island: "Sumatera", population: 7.0, poverty: 6.3, density: 78 },
-    { name: "Sumatera Barat", island: "Sumatera", population: 6.0, poverty: 5.8, density: 143 },
-    { name: "Kalimantan Barat", island: "Kalimantan", population: 5.8, poverty: 6.1, density: 40 },
-    { name: "Nusa Tenggara Barat", island: "Nusa Tenggara", population: 5.7, poverty: 12.7, density: 285 },
-    { name: "Aceh", island: "Sumatera", population: 5.6, poverty: 14.0, density: 96 },
-    { name: "Bali", island: "Bali", population: 4.4, poverty: 4.0, density: 761 },
-    { name: "Kalimantan Selatan", island: "Kalimantan", population: 4.3, poverty: 4.3, density: 114 },
-    { name: "Kalimantan Timur", island: "Kalimantan", population: 4.0, poverty: 5.1, density: 32 },
-    { name: "DI Yogyakarta", island: "Jawa", population: 3.8, poverty: 11.1, density: 1222 }
+    { name: "California", region: "West", population: 39.4, growth: -0.3, density: 253 },
+    { name: "Texas", region: "South", population: 31.3, growth: 7.4, density: 120 },
+    { name: "Florida", region: "South", population: 23.4, growth: 8.5, density: 436 },
+    { name: "New York", region: "Northeast", population: 19.9, growth: -1.7, density: 422 },
+    { name: "Pennsylvania", region: "Northeast", population: 13.1, growth: 0.6, density: 292 },
+    { name: "Illinois", region: "Midwest", population: 12.7, growth: -0.8, density: 229 },
+    { name: "Ohio", region: "Midwest", population: 11.9, growth: 0.7, density: 291 },
+    { name: "Georgia", region: "South", population: 11.2, growth: 4.4, density: 194 },
+    { name: "North Carolina", region: "South", population: 11.0, growth: 5.8, density: 227 },
+    { name: "Michigan", region: "Midwest", population: 10.1, growth: 0.6, density: 179 },
+    { name: "New Jersey", region: "Northeast", population: 9.5, growth: 2.3, density: 1292 },
+    { name: "Virginia", region: "South", population: 8.8, growth: 2.1, density: 223 },
+    { name: "Washington", region: "West", population: 8.0, growth: 3.3, density: 120 },
+    { name: "Arizona", region: "West", population: 7.6, growth: 6.0, density: 67 },
+    { name: "Tennessee", region: "South", population: 7.2, growth: 4.6, density: 175 },
+    { name: "Massachusetts", region: "Northeast", population: 7.1, growth: 1.5, density: 915 },
+    { name: "Indiana", region: "Midwest", population: 6.9, growth: 2.0, density: 193 },
+    { name: "Maryland", region: "South", population: 6.3, growth: 1.4, density: 645 }
   ],
 
-  /* Harga pangan yang dipantau. Sumber: BPS. */
+  /* A food price to watch. Source: BLS. */
   foodPrice: {
-    item: "Beras medium",
-    price: "Rp13.932",
-    unit: "per kg",
-    period: "Desember 2024",
-    source: "BPS",
-    note: "Rata-rata eceran nasional"
+    item: "Eggs, grade A large",
+    price: "$4.15",
+    unit: "per dozen",
+    period: "December 2024",
+    source: "BLS",
+    note: "Average retail price"
   },
 
-  /* Sasaran inflasi Bank Indonesia 2024. */
-  inflationTarget: { target: 2.5, band: 1.0, source: "Bank Indonesia, 2024" },
+  /* The Federal Reserve's inflation target: 2% annual PCE
+   * inflation. The charts on this site show CPI inflation,
+   * which usually runs a little higher than PCE. */
+  inflationTarget: { target: 2, source: "Federal Reserve" },
 
-  /* Pendapatan nasional bruto per kapita, metode Atlas. */
-  gniPerCapita: { value: 4940, unit: "dolar AS", source: "Bank Dunia, 2024" },
-
-  /* Daftar sumber lengkap untuk halaman Sumber & Metodologi. */
+  /* Full source list for the Sources & Methodology page. */
   sourceList: [
-    { topic: "Penduduk, Sensus 2020 dan proyeksi 2024", publisher: "Badan Pusat Statistik (BPS)", year: "2020–2024", detail: "Sensus Penduduk 2020: 270,2 juta jiwa; proyeksi pertengahan tahun 2024: 281,6 juta jiwa." },
-    { topic: "Produk Domestik Bruto dan pertumbuhan", publisher: "Badan Pusat Statistik (BPS)", year: "2015–2024", detail: "PDB harga berlaku 2024 Rp22.139 triliun; pertumbuhan 2024 sebesar 5,03%." },
-    { topic: "Indeks Harga Konsumen dan inflasi", publisher: "Badan Pusat Statistik (BPS)", year: "2015–2024", detail: "Inflasi tahunan 2024 sebesar 1,57%; inflasi bulanan 2024 (yoy) dari 2,57% pada Januari ke 1,57% pada Desember." },
-    { topic: "Kemiskinan", publisher: "Badan Pusat Statistik (BPS)", year: "2020–2024", detail: "Tingkat kemiskinan Maret 2024 sebesar 9,03%; September 2024 sebesar 8,57%." },
-    { topic: "Ketenagakerjaan (Sakernas)", publisher: "Badan Pusat Statistik (BPS)", year: "Agustus 2024", detail: "Angkatan kerja 152,1 juta; bekerja 144,6 juta; TPT 4,91%; pekerja informal 59,2%." },
-    { topic: "Angka harapan hidup", publisher: "Badan Pusat Statistik (BPS)", year: "2024", detail: "73,9 tahun; 2020: 71,9 tahun." },
-    { topic: "Perdagangan luar negeri", publisher: "Badan Pusat Statistik (BPS)", year: "2020–2024", detail: "Ekspor 2024 US$264,7 miliar; impor US$233,7 miliar; surplus US$31,0 miliar." },
-    { topic: "Produksi batu bara", publisher: "Kementerian ESDM", year: "2024", detail: "836 juta ton." },
-    { topic: "Produksi minyak sawit mentah", publisher: "GAPKI", year: "2024", detail: "46,8 juta ton CPO." },
-    { topic: "Produksi nikel", publisher: "USGS Mineral Commodity Summaries", year: "2024", detail: "2,2 juta ton kandungan logam, produksi tambang terbesar di dunia." },
-    { topic: "Sasaran inflasi", publisher: "Bank Indonesia", year: "2024", detail: "2,5% dengan rentang ±1%." },
-    { topic: "Pendapatan nasional bruto per kapita (Atlas)", publisher: "Bank Dunia", year: "2024", detail: "US$4.940." }
+    { topic: "Population, decennial census and July 1 estimates", publisher: "U.S. Census Bureau", year: "2020–2024", detail: "July 1, 2024 estimate: 340.1 million; April 1, 2020 census: 331.4 million." },
+    { topic: "Gross domestic product and growth", publisher: "Bureau of Economic Analysis (BEA)", year: "2015–2024", detail: "Nominal GDP 2024: $29,381 billion; real GDP growth 2024: 3.0%." },
+    { topic: "Consumer prices and inflation", publisher: "Bureau of Labor Statistics (BLS)", year: "2015–2024", detail: "Annual-average CPI-U inflation 2024: 2.9%; monthly 12-month rates from 3.1% in January to 2.9% in December." },
+    { topic: "Poverty", publisher: "U.S. Census Bureau", year: "2020–2024", detail: "Official poverty rate 2024: 10.6% (35.9 million people); 2020: 11.4%." },
+    { topic: "Employment (Employment Situation)", publisher: "Bureau of Labor Statistics (BLS)", year: "December 2024", detail: "Labor force 168.5 million; employed 161.7 million; unemployment rate 4.0% (annual average); participation rate 62.5%." },
+    { topic: "Life expectancy", publisher: "National Center for Health Statistics (NCHS)", year: "2020–2024", detail: "79.0 years in 2024, a record high; 2020: 77.0 years." },
+    { topic: "International trade", publisher: "U.S. Census Bureau and BEA (FT-900)", year: "2020–2024", detail: "Exports 2024: $3,191.6 billion; imports: $4,110.0 billion; deficit: $918.4 billion." },
+    { topic: "Crude oil production", publisher: "U.S. Energy Information Administration (EIA)", year: "2024", detail: "13.2 million barrels per day, a record." },
+    { topic: "Coal production", publisher: "U.S. Energy Information Administration (EIA)", year: "2024", detail: "512 million short tons, the lowest since 1964." },
+    { topic: "Corn and soybean production", publisher: "U.S. Department of Agriculture (USDA)", year: "2024", detail: "Corn 14.9 billion bushels; soybeans 4.37 billion bushels." },
+    { topic: "Inflation target", publisher: "Federal Reserve", year: "—", detail: "2% annual PCE inflation target; the charts on this site show CPI inflation for comparison." },
+    { topic: "State populations and land area", publisher: "U.S. Census Bureau", year: "2024", detail: "Vintage 2024 population estimates and 2024 Gazetteer land areas; density is population divided by land area." },
+    { topic: "Age structure", publisher: "U.S. Census Bureau", year: "2024", detail: "Under 18: 21.5%; 18–64: 60.5%; 65 and over: 18.0%; median age 39.1." }
   ],
 
   methodology: [
-    "Semua angka di situs ini berasal dari publikasi resmi lembaga yang tercantum di samping tiap angka. Tidak ada angka perkiraan dari redaksi.",
-    "Angka yang dibulatkan ditandai dengan kata “sekitar”. Persentase provinsi dibulatkan ke satu desimal.",
-    "Kepadatan penduduk provinsi dihitung dari penduduk pertengahan tahun 2024 dibagi luas wilayah provinsi.",
-    "PDB per kapita dihitung dari PDB harga berlaku dibagi penduduk pertengahan tahun.",
-    "Tahun yang ditampilkan pada pemilih tahun adalah tahun data, bukan tahun publikasi. Angka 2024 adalah angka terakhir yang diterbitkan saat situs ini dibuat.",
-    "Situs ini statis dan tidak mengambil data dari mana pun: seluruh angka tersimpan di berkas data.js."
+    "Every figure on this site comes from an official publication of the agency named beside it. No figure is an editorial estimate.",
+    "Rounded figures are labelled “about”. State poverty rates are not shown: no verified state-level series was available, so the comparison uses population change from 2020 to 2024 instead.",
+    "State density is the July 1, 2024 population divided by land area from the Census Bureau's 2024 Gazetteer file.",
+    "GDP per capita is nominal GDP divided by the July 1 population.",
+    "The year shown in the year picker is the data year, not the publication year. 2024 is the latest year published when this site was built.",
+    "This site is static and fetches nothing: every figure lives in the data.js file."
   ]
 };
+
+/* Short alias so existing page code keeps working unchanged. */
+const NUSA_DATA = USA_DATA;
