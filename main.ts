@@ -1,37 +1,29 @@
-/* USAStat — main.ts
- * One job: hand the site in. It copies app/ and screenshots/ from
- * this repository into the output directory and writes dossier.json
- * with buildDossier from vendor/makefun-frontend.ts.
- *
- * Outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output.
- * The program uses only the Node standard library plus the kit's
- * dossier library, and writes the same bytes on every run.
- */
+// USAStat entrypoint.
+//
+// Renders the seven-page U.S. National Statistics Portal and writes the
+// finished files into the output directory named by the harness through
+// MAKEFUN_OUTPUT_DIR, falling back to /output when it is not set.
+// Standard library only; no new dependencies.
 
-import { buildDossier } from "./vendor/makefun-frontend.ts";
-import { cpSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import process from "node:process";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { buildSite } from "./src/site.ts";
 
-const repoRoot = dirname(fileURLToPath(import.meta.url));
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-const appDir = join(repoRoot, "app");
-const screenshotsDir = join(repoRoot, "screenshots");
-
-/* Clear only the output directory's contents, never the directory
- * itself: in the grader /output may be a mount the program cannot
- * unlink, while its contents are always writable. */
-mkdirSync(outDir, { recursive: true });
-for (const entry of readdirSync(outDir)) {
-  rmSync(join(outDir, entry), { recursive: true, force: true });
+// The harness names the output directory through the environment. An
+// empty or missing value means the default location.
+function resolveOutputDir(): string {
+  const fromEnv = process.env.MAKEFUN_OUTPUT_DIR;
+  if (fromEnv && fromEnv.length > 0) return fromEnv;
+  return "/output";
 }
-mkdirSync(join(outDir, "app"), { recursive: true });
-mkdirSync(join(outDir, "screenshots"), { recursive: true });
-cpSync(appDir, join(outDir, "app"), { recursive: true });
-cpSync(screenshotsDir, join(outDir, "screenshots"), { recursive: true });
 
-const dossier = buildDossier(outDir, {
-  text_max_bytes: 163840,
-  screenshots: { max: 4, max_bytes: 262144 }
-});
-writeFileSync(join(outDir, "dossier.json"), dossier);
+const outDir = resolveOutputDir();
+
+const files = buildSite();
+const names = Object.keys(files).sort();
+mkdirSync(outDir, { recursive: true });
+for (const name of names) {
+  writeFileSync(join(outDir, name), files[name], "utf8");
+}
+console.log("USAStat: wrote " + names.length + " files to " + outDir);
